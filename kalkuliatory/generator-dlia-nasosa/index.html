@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Генератор для насоса: калькулятор кВт | НЕП Насоси</title>
+  <meta name="description" content="Калькулятор потужності генератора для насоса: кВт двигуна, 1 чи 3 фази, прямий чи плавний пуск, частотник. Підбір ☎ 097 47 22 555.">
+  <link rel="canonical" href="https://nep-nasosy.netlify.app/kalkuliatory/generator-dlia-nasosa/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="НЕП Насоси">
+  <meta property="og:title" content="Генератор для насоса: калькулятор кВт | НЕП Насоси">
+  <meta property="og:description" content="Калькулятор потужності генератора для насоса: кВт двигуна, 1 чи 3 фази, прямий чи плавний пуск, частотник. Підбір ☎ 097 47 22 555.">
+  <meta property="og:url" content="https://nep-nasosy.netlify.app/kalkuliatory/generator-dlia-nasosa/">
+  <meta property="og:image" content="https://nep-nasosy.netlify.app/og/kalkuliatory-generator-dlia-nasosa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Генератор для насоса: калькулятор кВт | НЕП Насоси">
+  <meta property="og:locale" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b4f94">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://nep-nasosy.netlify.app/"},{"@type":"ListItem","position":2,"name":"Калькулятори","item":"https://nep-nasosy.netlify.app/kalkuliatory/"},{"@type":"ListItem","position":3,"name":"Калькулятор генератора для насоса","item":"https://nep-nasosy.netlify.app/kalkuliatory/generator-dlia-nasosa/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чому генератор має бути потужнішим за насос?","acceptedAnswer":{"@type":"Answer","text":"Бо під час пуску двигун насоса короткочасно споживає струм у кілька разів більший за номінальний. Генератор без запасу просідає, і насос може не запуститися."}},{"@type":"Question","name":"Чим допомагає плавний пуск чи частотний перетворювач?","acceptedAnswer":{"@type":"Answer","text":"Вони зменшують пусковий струм, тому для такого насоса можна взяти генератор меншої потужності. Калькулятор враховує це меншим коефіцієнтом."}},{"@type":"Question","name":"Що означає кВА на генераторі?","acceptedAnswer":{"@type":"Answer","text":"Це повна потужність. Активну потужність у кВт оцінюють як кВА × 0,8, тому калькулятор показує обидва значення."}},{"@type":"Question","name":"Як перевірити розрахунок для мого насоса?","acceptedAnswer":{"@type":"Answer","text":"Назвіть модель насоса та інші прилади, що мають працювати від генератора, за телефоном 097 47 22 555 — менеджер звірить дані з паспортом."}}]}</script>
+  <script type="module" src="/src/calc-page.js"></script>
+</head>
+<body class="static-page">
+  <a class="skip" href="#main">Перейти до вмісту</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="НЕП Насоси — на головну">
+      <img src="/icons/icon.svg" alt="" width="36" height="36">
+      <span>НЕП Насоси</span>
+    </a>
+    <a class="top-call" href="tel:+380974722555">097 47 22 555</a>
+  </header>
+  <nav class="sections" aria-label="Розділи">
+    <a href="/">Головна</a>
+    <a href="/nasosy/">Насоси</a>
+    <a href="/brendy/">Бренди</a>
+    <a href="/statti/">Статті</a>
+    <a href="/zastosuvannia/">Застосування</a>
+    <a href="/#quiz">Підбір</a>
+    <a href="/chek-lyst-pidboru/">Чек-лист</a>
+    <a href="/kalkuliatory/">Калькулятори</a>
+    <a href="/pytannia/">Питання</a>
+    <a href="/kontakty/">Контакти</a>
+  </nav>
+  <main id="main">
+    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><ol><li><a href="/">Головна</a></li><li><a href="/kalkuliatory/">Калькулятори</a></li><li aria-current="page">Калькулятор генератора для насоса</li></ol></nav>
+    <article class="screen">
+      <h1>Скільки кВт генератора потрібно для насоса</h1>
+      <p class="lead">Вкажіть потужність двигуна насоса, кількість фаз і тип пуску — калькулятор покаже орієнтовну потужність генератора із запасом на пуск. Перед покупкою перевірте розрахунок із менеджером: точне значення залежить від двигуна.</p>
+      <form class="calc" id="calc" data-calc="generator" novalidate>
+        <div class="field"><label for="calc-power">Потужність двигуна насоса, кВт</label><input id="calc-power" name="power" type="text" inputmode="decimal" autocomplete="off" value="1,1" aria-describedby="calc-power-hint"><p class="muted small" id="calc-power-hint">Від 0,1 до 30 кВт</p></div>
+        <div class="field"><label for="calc-phase">Живлення насоса</label><select id="calc-phase" name="phase"><option value="1" selected>1 фаза (220 В)</option><option value="3">3 фази (380 В)</option></select></div>
+        <div class="field"><label for="calc-start">Тип пуску</label><select id="calc-start" name="start"><option value="direct" selected>Прямий пуск</option><option value="soft">Плавний пуск</option><option value="vfd">Частотний перетворювач</option></select></div>
+        <button type="submit" class="btn btn-primary btn-block">Порахувати</button>
+      </form>
+    </article>
+    <section class="screen calc-result" id="calc-result" tabindex="-1" aria-labelledby="calc-result-title">
+      <h2 id="calc-result-title">Результат <span class="badge">орієнтовно</span></h2>
+      <p class="calc-value">Генератор від: <b id="calc-value" aria-live="polite">3,5 кВт</b></p>
+      <ul class="calc-lines" id="calc-lines"><li>Двигун 1,1 кВт × 3 (прямий пуск) = 3,3 кВт</li><li>Округлено вгору: 3,5 кВт, або близько 4,5 кВА</li><li>Генератор: однофазний (220 В), як і насос</li></ul>
+      <p class="note">Орієнтовно; точний підбір — менеджер. Розрахунок спрощений: модель підбирають за паспортними кривими насоса й вашими даними.</p>
+      <form class="calc-lead-form" id="calc-lead-form" method="POST" action="/" novalidate>
+        <input type="hidden" name="form-name" value="callback">
+        <input type="hidden" name="source" value="calc">
+        <input type="hidden" name="comment" id="calc-lead-comment" value="Підбір генератора: від 3,5 кВт для насоса 1,1 кВт, 1 фаза, прямий пуск.">
+        <p class="hp" aria-hidden="true"><label>Не заповнюйте це поле <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field">
+          <label for="calc-phone">Ваш телефон — передзвонимо з підбором</label>
+          <input id="calc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="0XX XXX XX XX" required aria-describedby="calc-err-phone">
+          <p class="error" id="calc-err-phone" role="alert"></p>
+        </div>
+        <div class="field check">
+          <input id="calc-consent" name="consent" type="checkbox" value="так" required aria-describedby="calc-err-consent">
+          <label for="calc-consent">Погоджуюсь на обробку телефону для зворотного дзвінка</label>
+          <p class="error" id="calc-err-consent" role="alert"></p>
+          <a class="link-block" href="/privacy.html">Політика конфіденційності</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="calc-lead-submit">Передзвоніть мені з підбором</button>
+        <p class="muted small calc-hours" id="calc-hours" hidden></p>
+        <div class="form-status" id="calc-lead-status" role="status" aria-live="polite" hidden></div>
+      </form>
+      <a class="btn btn-secondary btn-block" id="calc-lead" href="/#lead?product=%D0%9F%D1%96%D0%B4%D0%B1%D1%96%D1%80%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%B0%3A%20%D0%B2%D1%96%D0%B4%203%2C5%20%D0%BA%D0%92%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%B0%201%2C1%20%D0%BA%D0%92%D1%82%2C%201%20%D1%84%D0%B0%D0%B7%D0%B0%2C%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B8%D0%B9%20%D0%BF%D1%83%D1%81%D0%BA">Отримати підбір під ці параметри</a>
+      <div class="grid2">
+        <a class="btn btn-call" href="tel:+380974722555"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Подзвонити</a>
+        <a class="btn btn-secondary" href="/#lead">Замовити дзвінок</a>
+        <a class="btn btn-viber" href="viber://chat?number=%2B380974722555">Viber</a>
+        <a class="btn btn-telegram" href="https://t.me/+380974722555" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <a class="btn btn-telegram btn-block" id="calc-tg-bot" href="https://t.me/Dodnep_bot" target="_blank" rel="noopener">🤖 Підібрати насос у Telegram</a>
+    </section>
+    <section class="screen prose" aria-label="Як рахувати">
+<h2>Як рахує калькулятор</h2>
+<p>У момент пуску асинхронний двигун насоса споживає струм у кілька разів більший за номінальний. Генератор має витримати цей пік, тому його потужність рахують із запасом. Калькулятор множить потужність двигуна на консервативний коефіцієнт:</p>
+<ul><li>Прямий пуск — × 3.</li><li>Плавний пуск — × 2.</li><li>Частотний перетворювач — × 1,5.</li></ul>
+<p>Результат округлюється вгору до 0,5 кВт. Генератори часто маркують у кВА; калькулятор показує й це значення за типового коефіцієнта потужності 0,8. Коефіцієнти орієнтовні: пусковий струм конкретного двигуна вказаний у паспорті насоса, тому перевірте розрахунок із менеджером.</p>
+<p>Приклад: насос 1,1 кВт із прямим пуском — 1,1 × 3 = 3,3 кВт, округлено 3,5 кВт, або близько 4,5 кВА. Той самий насос із частотним перетворювачем — 1,1 × 1,5 = 1,65 кВт, округлено 2 кВт.</p>
+<h2>Де знайти потужність двигуна</h2>
+<p>Потужність вказана на шильдику і в паспорті насоса. Якщо там є дві цифри, P1 і P2, беріть P1 — споживану потужність: вона більша, і розрахунок вийде із запасом. Якщо на шильдику лише струм, сфотографуйте його і надішліть менеджеру — він допоможе перерахувати.</p>
+<h2>Фази та інші прилади</h2>
+<p>Трифазний насос потребує трифазного генератора. Для однофазного насоса зручніший однофазний генератор. Якщо від генератора одночасно працюватимуть котел, холодильник чи освітлення, додайте їхню потужність до результату і запускайте насос першим. Більше — на сторінці <a href="/zastosuvannia/heneratorna-dlia-nasosa/">генератор для насоса</a>.</p>
+<h2>Поради з вибору і підключення</h2>
+<ul><li>Дивіться на номінальну (тривалу) потужність генератора, а не на максимальну.</li><li>Для насосів з електронікою, частотних перетворювачів і циркуляційних насосів котла обирайте інверторний генератор або модель зі стабілізатором напруги (AVR).</li><li>Підключайте генератор до будинку лише через перемикач мережа — генератор або АВР; підключення до щита доручайте електрику.</li><li>Не вмикайте бензиновий чи дизельний генератор у приміщенні чи гаражі: вихлоп містить чадний газ.</li><li>Насос із плавним пуском або частотним перетворювачем дозволяє взяти компактніший генератор.</li></ul>
+<p>Моделі для резервного живлення — у розділі <a href="/nasosy/generatory/">генератори</a>. Порахуйте також <a href="/kalkuliatory/napir-nasosa/">напір</a> і <a href="/kalkuliatory/podacha-nasosa/">подачу</a>, якщо підбираєте насос разом із генератором.</p>
+    </section>
+    <section class="screen faq" aria-labelledby="faq">
+      <h2 id="faq">Питання та відповіді</h2>
+<details class="tip"><summary>Чому генератор має бути потужнішим за насос?</summary><p>Бо під час пуску двигун насоса короткочасно споживає струм у кілька разів більший за номінальний. Генератор без запасу просідає, і насос може не запуститися.</p></details>
+<details class="tip"><summary>Чим допомагає плавний пуск чи частотний перетворювач?</summary><p>Вони зменшують пусковий струм, тому для такого насоса можна взяти генератор меншої потужності. Калькулятор враховує це меншим коефіцієнтом.</p></details>
+<details class="tip"><summary>Що означає кВА на генераторі?</summary><p>Це повна потужність. Активну потужність у кВт оцінюють як кВА × 0,8, тому калькулятор показує обидва значення.</p></details>
+<details class="tip"><summary>Як перевірити розрахунок для мого насоса?</summary><p>Назвіть модель насоса та інші прилади, що мають працювати від генератора, за телефоном 097 47 22 555 — менеджер звірить дані з паспортом.</p></details>
+    </section>
+    <section class="screen" aria-labelledby="more">
+      <h2 id="more">Інші калькулятори</h2>
+      <ul class="link-list"><li><a href="/kalkuliatory/napir-nasosa/">Калькулятор напору насоса</a></li><li><a href="/kalkuliatory/podacha-nasosa/">Калькулятор подачі насоса</a></li></ul>
+    </section>
+<aside class="screen cta" aria-label="Зв'язатися з нами">
+<p class="cta-title">Не впевнені, який насос потрібен? Подзвоніть — підкажемо модель під ваші параметри.</p>
+<p class="muted small">Пн–Пт 8:30–17:00, Сб–Нд вихідний · м. Івано-Франківськ</p>
+<a class="btn btn-call btn-block" href="tel:+380974722555"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Подзвонити: 097 47 22 555</a>
+<a class="btn btn-secondary btn-block" href="/#lead?product=%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%B0">Замовити дзвінок</a>
+</aside>
+    <div class="site-footer">
+      <p class="nap"><b>НЕП Насоси</b> · ТОВ &quot;ПВП НАСОСЕНЕРГОПРОМ&quot;<br>м. Івано-Франківськ · Пн–Пт 8:30–17:00, Сб–Нд вихідний<br><a class="link-block" href="tel:+380974722555">097 47 22 555</a><br><a class="link-block" href="https://www.instagram.com/nasosenergopromm/" target="_blank" rel="noopener">Instagram @nasosenergopromm</a><br><a class="link-block" href="https://t.me/Dodnep_bot" target="_blank" rel="noopener">🤖 Підібрати насос у Telegram</a></p>
+      <ul class="footer-links"><li><a class="link-block" href="/kontakty/">Контакти</a></li><li><a class="link-block" href="/nasosy/">Насоси</a></li><li><a class="link-block" href="/brendy/">Бренди</a></li><li><a class="link-block" href="/statti/">Статті</a></li><li><a class="link-block" href="/zastosuvannia/">Застосування</a></li><li><a class="link-block" href="/chek-lyst-pidboru/">Чек-лист підбору</a></li><li><a class="link-block" href="/kalkuliatory/">Калькулятори</a></li><li><a class="link-block" href="/pytannia/">Питання та відповіді</a></li><li><a class="link-block" href="/privacy.html">Політика конфіденційності</a></li></ul>
+    </div>
+  </main>
+  <footer class="dock">
+    <div class="actionbar">
+      <a class="btn btn-call dock-call" id="sticky-call" href="tel:+380974722555">
+        <span class="dock-label">Подзвонити</span>
+        <b class="dock-number">097 47 22 555</b>
+      </a>
+      <a class="btn btn-viber dock-icon" href="viber://chat?number=%2B380974722555" aria-label="Написати у Viber" title="Viber"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7L5 22l4.3-2.6c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm-4 10a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 8 12zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg></a>
+      <a class="btn btn-telegram dock-icon" href="https://t.me/+380974722555" target="_blank" rel="noopener" aria-label="Написати в Telegram" title="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M21.4 3.2 2.9 10.4c-1.1.4-1.1 1.9 0 2.2l4.6 1.5 1.8 5.6c.3.9 1.4 1.1 2 .5l2.6-2.5 4.8 3.5c.8.6 1.9.1 2.1-.9L23.9 5c.3-1.3-1-2.3-2.5-1.8zM9.6 14.2l8.9-7.3-7.2 8.4-.3 3.3-1.4-4.4z"/></svg></a>
+      <a class="btn btn-primary dock-lead" href="/#lead">Замовити дзвінок</a>
+    </div>
+  </footer>
+</body>
+</html>

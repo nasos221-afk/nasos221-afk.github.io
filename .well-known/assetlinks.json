@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ua.nep.pumps",
+      "sha256_cert_fingerprints": [
+        "BA:6C:0F:76:82:30:D6:47:D4:5F:A0:B9:1C:25:B4:B8:13:8F:C2:69:76:87:13:B7:1F:C6:2A:42:33:B1:0B:4F"
+      ]
+    }
+  }
+]
