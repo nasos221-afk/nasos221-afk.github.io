@@ -193,6 +193,10 @@ input[aria-invalid="true"] { border-color: var(--err); }
 .prose ul { padding-left: 20px; }
 .prose li { margin-bottom: 6px; }
 .prose p, .prose li { overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.prose th { background: var(--bg); }
 .products { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 .product { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 2px solid var(--line); border-radius: var(--radius); }
 .product img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; }
