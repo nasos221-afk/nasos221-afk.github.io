@@ -15,6 +15,13 @@ const SOURCE_TITLES = {
   calc: 'калькулятор',
 };
 
+// Вирізає будь-які чужі посилання/домени з вільного тексту клієнта (щоб Telegram не робив їх клікабельними — захист менеджера від фішингу).
+const LINK_RE = /(?:https?|ftp|tg):\/\/\S+|(?:www\.|t\.me\/)\S+|@[a-z][a-z0-9_]{4,}|(?<![\p{L}\p{N}])[\p{L}\p{N}][\p{L}\p{N}-]*(?:\.[\p{L}\p{N}-]+)*\.(?:[a-z]{2,}|укр|рф|бел|срб|мкд|ею|мон|қаз|сайт|онлайн|дети|ком|орг|москва)(?:[/?#]\S*)?/giu;
+/** Прибирає з тексту чужі посилання/домени/@згадки, лишаючи решту. */
+export function stripLinks(value) {
+  return String(value ?? '').replace(LINK_RE, '[посилання приховано]');
+}
+
 /** Екранування для parse_mode HTML. Одиночні сурогати замінюються на U+FFFD. */
 export function escapeHtml(value) {
   return String(value ?? '')
@@ -77,10 +84,10 @@ export function formatLeadMessage(payload, { now = new Date() } = {}) {
   const data = payload && typeof payload.data === 'object' && payload.data ? payload.data : {};
   const rawPhone = truncate(data.phone, LIMITS.phone);
   const phone = normalizePhone(rawPhone) ?? rawPhone;
-  const name = truncate(data.name, LIMITS.name);
+  const name = truncate(stripLinks(data.name), LIMITS.name);
   const source = normalizeSource(data.source);
   const ref = normalizeRef(data.ref);
-  const comment = truncate(data.comment, LIMITS.comment);
+  const comment = truncate(stripLinks(data.comment), LIMITS.comment);
   const page = truncate(data.referrer, LIMITS.page);
   const time = formatKyivTime(payload?.created_at ?? now) || formatKyivTime(now);
 
