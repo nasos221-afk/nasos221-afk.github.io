@@ -166,6 +166,13 @@ export function createLeadQueue(opts) {
     /** Кількість заявок, що чекають відправки. */
     pending: () => load().length,
 
+    /** Прибирає всю чергу (без відправки). @returns {number} скільки заявок було в черзі */
+    discard() {
+      const n = load().length;
+      write(QUEUE_KEY, []);
+      return n;
+    },
+
     /**
      * @param {string} body URL-encoded тіло заявки
      * @returns {Promise<{status: 'sent'|'queued'|'failed'|'duplicate'|'busy', pending: number}>}

@@ -84,7 +84,7 @@
         <a class="btn btn-urgent" id="urgent-call" href="tel:+380974722555" data-track="call_click" data-source="urgent">Подзвонити: 097 47 22 555</a>
       </div>
       <h1 id="home-title">Насоси для дому та виробництва</h1>
-      <p class="lead">Підкажемо, який насос потрібен, і передзвонимо. Івано-Франківськ, nep.ua.</p>
+      <p class="lead" id="home-lead-text">Підкажемо, який насос потрібен, і передзвонимо. Івано-Франківськ, nep.ua.</p>
       <a class="btn btn-call btn-xl" id="call-main" href="tel:+380974722555" data-track="call_click" data-source="home">
         <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
         <span class="cta-title" id="call-main-title">Подзвонити</span>
@@ -153,7 +153,9 @@
     <section id="lead" class="screen" aria-labelledby="lead-title">
       <h2 id="lead-title">Замовити дзвінок</h2>
       <p class="notice" id="lead-hours" role="status" hidden></p>
-      <p class="muted">Залиште номер — передзвонимо в робочий час (Пн–Пт 8:30–17:00).</p>
+      <p class="muted" id="lead-intro">Залиште номер — передзвонимо в робочий час (Пн–Пт 8:30–17:00).</p>
+      <noscript><p class="notice">Без JavaScript заявка може не надіслатися. Подзвоніть: <a href="tel:+380974722555">097 47 22 555</a></p></noscript>
+      <div class="form-status warn" id="lead-direct" hidden></div>
       <form id="lead-form" novalidate>
         <input type="hidden" name="source" id="lead-source" value="home">
         <p class="hp" aria-hidden="true">

@@ -4,6 +4,7 @@
 import { CALCS, calcLeadHref } from './lib/calc.js';
 import { validateLead, encodeLead, priceRequestComment, leadResultView } from './lib/lead.js';
 import { createLeadQueue } from './lib/queue.js';
+import { canDeliverForms, fallbackView, submitLead, discardUndeliverable } from './lib/delivery.js';
 import { getWorkStatus, callbackNotice, calcHoursNotice } from './lib/hours.js';
 import { createRefStore } from './lib/ref.js';
 import { createContactMemory } from './lib/remember.js';
@@ -116,6 +117,36 @@ function initLeadForm() {
     box.scrollIntoView({ block: 'nearest' });
   };
 
+  // Хост без Netlify Forms (GitHub Pages): заявку не надіслано — лише прямі контакти, без «Дякуємо».
+  const hostname = location.hostname;
+  const deliverable = canDeliverForms(hostname);
+  // Блок прямих контактів — замість форми (на хості без Netlify Forms форму ховаємо одразу).
+  const direct = $('calc-lead-direct');
+  const showFallback = (reason, { scroll = true } = {}) => {
+    const view = fallbackView(reason, workStatus());
+    const target = direct ?? $('calc-lead-status');
+    target.hidden = false;
+    target.className = `form-status ${view.kind}`;
+    const p = document.createElement('p');
+    p.textContent = view.text;
+    target.replaceChildren(p);
+    for (const l of view.links) {
+      const a = document.createElement('a');
+      a.className = `btn ${l.cls} btn-block`;
+      a.id = `calc-fallback-${l.key}`;
+      a.href = l.href;
+      if (l.external) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.textContent = l.text;
+      a.addEventListener('click', () => analytics.track(l.track, { source: l.source }));
+      target.append(a);
+    }
+    const hours = document.createElement('p');
+    hours.className = 'muted small';
+    hours.textContent = view.hours;
+    target.append(hours);
+    if (scroll) target.scrollIntoView({ block: 'nearest' });
+  };
+
   const showErrors = (errors) => {
     for (const [f, input] of [['phone', phone], ['consent', consent]]) {
       const msg = errors[f] ?? '';
@@ -138,6 +169,11 @@ function initLeadForm() {
     });
     showErrors(v.errors);
     if (!v.ok) return;
+    if (!deliverable) {
+      showFallback('submit'); // введений номер лишаємо в полі
+      if (!v.isBot) analytics.track('lead_fallback', { status: 'submit', source: 'calc' });
+      return;
+    }
     const notice = callbackNotice(workStatus());
     if (v.isBot) {
       showStatus(leadResultView('sent', notice)); // ботам — тиха «успішна» відповідь без відправки
@@ -147,7 +183,7 @@ function initLeadForm() {
     btn.disabled = true;
     btn.textContent = 'Надсилаємо…';
     try {
-      const r = await queue.submit(encodeLead(v.data));
+      const r = await submitLead({ hostname, queue, body: encodeLead(v.data) });
       showStatus(leadResultView(r.status, notice));
       if (r.status === 'sent' || r.status === 'queued') {
         analytics.track(r.status === 'sent' ? 'lead_submit' : 'lead_queued', { status: r.status, source: 'calc' });
@@ -165,13 +201,25 @@ function initLeadForm() {
 
   // Заявки, збережені офлайн (тут чи на головній), — дослати, коли з'явиться інтернет.
   const flush = () => {
-    if (queue.pending() === 0) return;
+    if (!deliverable || queue.pending() === 0) return;
     queue.flush().then((r) => {
       if (r.sent > 0 && r.pending === 0) showStatus({ kind: 'ok', text: `Збережену заявку надіслано. ${leadResultView('sent', callbackNotice(workStatus())).text}`, callButton: true });
     }).catch(() => {});
   };
   window.addEventListener('online', flush);
   flush();
+  // Хост без Netlify Forms: форму ховаємо й одразу показуємо контакти (без обіцянки «передзвонимо»).
+  // Збережені заявки звідси не доставляться: прибираємо й один раз кажемо про це.
+  if (!deliverable) {
+    let stale = 0;
+    try { stale = discardUndeliverable({ hostname, queue }); } catch { /* сховище недоступне */ }
+    if (direct) lead.hidden = true;
+    if (direct || stale > 0) showFallback(stale > 0 ? 'stale' : 'page', { scroll: false });
+    if (stale > 0) analytics.track('lead_fallback', { status: 'stale', source: 'calc' });
+    for (const a of document.querySelectorAll('a[href^="/#lead"]')) {
+      if (a.textContent.trim() === 'Замовити дзвінок') a.textContent = 'Написати нам';
+    }
+  }
 
   renderHours();
   setInterval(renderHours, 60 * 1000);

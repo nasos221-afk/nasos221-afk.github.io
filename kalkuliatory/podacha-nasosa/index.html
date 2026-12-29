@@ -68,6 +68,8 @@
       <p class="calc-value">Потрібна подача: <b id="calc-value" aria-live="polite">1,4 м³/год</b></p>
       <ul class="calc-lines" id="calc-lines"><li>Точок водорозбору: 5, одночасно: 3</li><li>Витрата одночасно відкритих точок: 23 л/хв</li><li>Якщо відкрити всі точки: 35 л/хв (2,1 м³/год)</li></ul>
       <p class="note">Орієнтовно; точний підбір — менеджер. Розрахунок спрощений: модель підбирають за паспортними кривими насоса й вашими даними.</p>
+      <noscript><p class="notice">Без JavaScript заявка може не надіслатися. Подзвоніть: <a href="tel:+380974722555">097 47 22 555</a></p></noscript>
+      <div class="form-status warn" id="calc-lead-direct" hidden></div>
       <form class="calc-lead-form" id="calc-lead-form" method="POST" action="/" novalidate>
         <input type="hidden" name="form-name" value="callback">
         <input type="hidden" name="source" value="calc">

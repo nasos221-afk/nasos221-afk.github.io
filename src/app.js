@@ -5,6 +5,7 @@ import {
   validateLead, encodeLead, normalizeSource, priceRequestComment, shouldPrefillComment, LEAD_STATUS_TEXT as STATUS_TEXT, leadSentText, leadResultView,
 } from './lib/lead.js';
 import { createLeadQueue } from './lib/queue.js';
+import { canDeliverForms, fallbackView, submitLead, discardUndeliverable } from './lib/delivery.js';
 import { createAnalytics } from './lib/analytics.js';
 import { withUtm } from './lib/utm.js';
 import { createRefStore, withRef } from './lib/ref.js';
@@ -54,6 +55,10 @@ const queue = createLeadQueue({
   isOnline: () => navigator.onLine !== false,
 });
 
+// Дзеркало без Netlify Forms (GitHub Pages): заявку не надсилаємо, а даємо прямі контакти.
+const HOSTNAME = location.hostname;
+const DELIVERABLE = canDeliverForms(HOSTNAME);
+
 // ---------- R1: статус роботи ----------
 let workStatus = null;
 function renderStatus() {
@@ -81,7 +86,8 @@ function renderOpenState(status) {
 
   const main = $('call-main');
   main.classList.toggle('is-closed', closed);
-  if (closed) {
+  // Без Netlify Forms форми немає — головна кнопка завжди дзвінок (без «Замовити дзвінок»).
+  if (closed && DELIVERABLE) {
     main.setAttribute('href', '#lead');
     main.dataset.leadSource = 'home';
     delete main.dataset.track;
@@ -100,9 +106,10 @@ function renderOpenState(status) {
   $('sticky-call-sub').textContent = when;
 
   // R13/C2: поза робочим часом форма попереджає, коли передзвонимо.
-  const notice = closedLeadNotice(status);
+  const notice = DELIVERABLE ? closedLeadNotice(status) : '';
   $('lead-hours').textContent = notice;
   $('lead-hours').hidden = !notice;
+  if (!DELIVERABLE) renderDirect();
 }
 
 /** R12: відкриває форму заявки з контекстом (source + текст у коментарі). */
@@ -287,6 +294,60 @@ function setLeadStatus(kind, text, { callButton = false } = {}) {
   requestAnimationFrame(() => box.scrollIntoView({ block: 'end', behavior: 'instant' }));
 }
 
+/** Блок «зв'яжіться напряму» (заявку не надіслано): текст, графік (R1) і кнопки контактів. */
+function fallbackNodes(reason, idPrefix) {
+  const view = fallbackView(reason, workStatus);
+  const nodes = [el('p', {}, view.text)];
+  for (const l of view.links) {
+    nodes.push(el('a', {
+      class: `btn ${l.cls} btn-block`, id: `${idPrefix}-${l.key}`, href: l.href,
+      ...(l.external ? { target: '_blank', rel: 'noopener' } : {}),
+      'data-track': l.track, 'data-source': l.source,
+    }, l.text));
+  }
+  nodes.push(el('p', { class: 'muted small' }, view.hours));
+  return { kind: view.kind, nodes };
+}
+
+// Хост без Netlify Forms: замість форми й обіцянки «передзвонимо» — одразу прямі контакти.
+let directReason = 'page';
+function renderDirect() {
+  const box = $('lead-direct');
+  const { kind, nodes } = fallbackNodes(directReason, 'lead-fallback');
+  box.className = `form-status ${kind}`;
+  box.replaceChildren(...nodes);
+  box.hidden = false;
+}
+
+function initDirectContacts() {
+  if (DELIVERABLE) return;
+  $('lead-form').hidden = true;
+  $('lead-intro').hidden = true;
+  $('lead-title').textContent = 'Зв\'яжіться з нами';
+  $('home-lead-text').textContent = 'Підкажемо, який насос потрібен. Івано-Франківськ, nep.ua.';
+  for (const a of document.querySelectorAll('[data-lead-source]')) {
+    if (a.textContent.trim() === 'Замовити дзвінок') a.textContent = 'Написати нам';
+  }
+}
+
+function showLeadFallback() {
+  directReason = 'submit';
+  renderDirect();
+  const box = $('lead-direct');
+  requestAnimationFrame(() => box.scrollIntoView({ block: 'end', behavior: 'instant' }));
+}
+
+/** Збережені заявки, які з цього хоста не доставляться: прибираємо й один раз кажемо про це. */
+function discardStaleQueue() {
+  let dropped = 0;
+  try { dropped = discardUndeliverable({ hostname: HOSTNAME, queue }); } catch { return; }
+  if (!dropped) return;
+  const { nodes } = fallbackNodes('stale', 'queue-fallback');
+  $('queue-notice').replaceChildren(...nodes);
+  $('queue-notice').hidden = false;
+  analytics.track('lead_fallback', { status: 'stale' });
+}
+
 function sentText() {
   return leadSentText(callbackNotice(workStatus));
 }
@@ -332,6 +393,12 @@ function initLead() {
     const v = validateLead(raw);
     showErrors(v.errors);
     if (!v.ok) return;
+    if (!DELIVERABLE) {
+      // Хост без Netlify Forms: без черги й без «Дякуємо» — лише прямі контакти. Введене лишаємо у формі.
+      showLeadFallback();
+      if (!v.isBot) analytics.track('lead_fallback', { status: 'submit', source: v.data.source });
+      return;
+    }
     if (v.isBot) {
       setLeadStatus('ok', sentText()); // ботам — тиха «успішна» відповідь без відправки
       return;
@@ -340,7 +407,7 @@ function initLead() {
     btn.disabled = true;
     btn.textContent = 'Надсилаємо…';
     try {
-      const r = await queue.submit(encodeLead(v.data));
+      const r = await submitLead({ hostname: HOSTNAME, queue, body: encodeLead(v.data) });
       const view = leadResultView(r.status, callbackNotice(workStatus));
       setLeadStatus(view.kind, view.text, { callButton: view.callButton });
       if (r.status === 'sent' || r.status === 'queued') {
@@ -371,7 +438,7 @@ function showQueueNotice(dropped) {
 }
 
 async function flushQueue() {
-  if (queue.pending() === 0) return;
+  if (!DELIVERABLE || queue.pending() === 0) return;
   const r = await queue.flush();
   showQueueNotice(r.dropped);
   if (r.sent > 0 && r.pending === 0) setLeadStatus('ok', `Збережену заявку надіслано. ${sentText()}`, { callButton: true });
@@ -528,7 +595,7 @@ function initStickyLead() {
     btn.hidden = inView;
     bar.classList.toggle('no-lead', inView);
   }, { rootMargin: '0px 0px -96px 0px' });
-  io.observe($('lead-form'));
+  io.observe($(DELIVERABLE ? 'lead-form' : 'lead-direct'));
 }
 
 // H11: GA4 лише якщо задано GA_MEASUREMENT_ID (CSP уже дозволяє хости GA). Без inline-скриптів.
@@ -556,6 +623,7 @@ function registerSW() {
 
 // ---------- старт ----------
 loadGA(GA_MEASUREMENT_ID);
+initDirectContacts();
 renderStatus();
 setInterval(renderStatus, 60 * 1000);
 initQuiz();
@@ -568,5 +636,6 @@ initStickyLead();
 openLeadFromHash();
 window.addEventListener('hashchange', openLeadFromHash);
 registerSW();
+discardStaleQueue();
 window.addEventListener('online', () => { flushQueue().catch(() => {}); });
 flushQueue().catch(() => {});

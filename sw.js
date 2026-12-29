@@ -1,6 +1,6 @@
 // Service worker: офлайн-оболонка і кеш статичних файлів.
 // Змінюйте CACHE_VERSION при кожному релізі — старі кеші видаляються в activate.
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v10';
 const CACHE = `nep-static-${CACHE_VERSION}`;
 const ASSETS = [
   '/',
@@ -18,6 +18,7 @@ const ASSETS = [
   '/src/lib/analytics.js',
   '/src/lib/calc.js',
   '/src/lib/data.js',
+  '/src/lib/delivery.js',
   '/src/lib/hours.js',
   '/src/lib/lead.js',
   '/src/lib/phone.js',

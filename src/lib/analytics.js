@@ -11,6 +11,7 @@ export const EVENTS = Object.freeze([
   'telegram_click',
   'lead_submit',
   'lead_queued',
+  'lead_fallback', // заявку не надіслано: хост без Netlify Forms, показано прямі контакти
   'quiz_done',
   'share',
   'catalog_click',
