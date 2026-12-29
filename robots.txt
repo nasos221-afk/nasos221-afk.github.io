@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nep-nasosy.netlify.app/sitemap.xml
+Sitemap: https://nasos221-afk.github.io/sitemap.xml

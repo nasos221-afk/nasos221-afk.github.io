@@ -5,6 +5,6 @@
 📞 **097 47 22 555** (дзвінок, Viber, Telegram)
 🤖 Підбір у Telegram: https://t.me/Dodnep_bot
 🌐 Магазин: https://nep.ua
-📖 Статті та калькулятори підбору: https://nep-nasosy.netlify.app/
+📖 Статті та калькулятори підбору: https://nasos221-afk.github.io/
 
 Івано-Франківськ · ТОВ «ПВП НАСОСЕНЕРГОПРОМ»
