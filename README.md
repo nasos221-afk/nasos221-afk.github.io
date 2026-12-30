@@ -16,6 +16,8 @@
 - [Насос для котельні купити](https://nasos221-afk.github.io/statti/nasos-dlia-kotelni-kupyty/)
 - [Насос для ОСББ купити](https://nasos221-afk.github.io/statti/nasos-dlia-osbb-kupyty/)
 - [Аналог насоса купити](https://nasos221-afk.github.io/statti/analoh-nasosa-kupyty/)
+- [Промисловий фекальний насос купити](https://nasos221-afk.github.io/statti/promyslovyi-fekalnyi-nasos-kupyty/)
+- [Насоси для водоканалу купити](https://nasos221-afk.github.io/statti/nasosy-dlia-vodokanalu-kupyty/)
 - [Купити насос з доставкою](https://nasos221-afk.github.io/statti/nasos-kupyty-z-dostavkoiu/)
 - [Глибинний насос для свердловини](https://nasos221-afk.github.io/statti/kupyty-hlybynnyi-nasos/)
 - [Поверхневий насос для колодязя](https://nasos221-afk.github.io/statti/poverkhnevyi-nasos-kupyty/)
