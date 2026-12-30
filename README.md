@@ -11,6 +11,7 @@
 
 ## Який насос купити
 - [Де купити насос в Україні](https://nasos221-afk.github.io/statti/de-kupyty-nasos-v-ukraini/)
+- [Промислові насоси: постачальник в Україні](https://nasos221-afk.github.io/statti/promyslovi-nasosy-postachalnyk/)
 - [Купити насос з доставкою](https://nasos221-afk.github.io/statti/nasos-kupyty-z-dostavkoiu/)
 - [Глибинний насос для свердловини](https://nasos221-afk.github.io/statti/kupyty-hlybynnyi-nasos/)
 - [Поверхневий насос для колодязя](https://nasos221-afk.github.io/statti/poverkhnevyi-nasos-kupyty/)
