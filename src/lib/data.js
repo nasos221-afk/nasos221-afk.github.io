@@ -40,14 +40,14 @@ export const SOCIAL = Object.freeze([
 ]);
 
 export const CATEGORIES = Object.freeze([
-  { id: 'aktsii', title: 'Акції', url: 'https://nep.ua/aktsnasosi', highlight: true },
+  { id: 'aktsii', title: 'Акції', url: 'https://nep.ua/index.php?route=product/special', highlight: true },
   { id: 'glubinnye', title: 'Глибинні насоси', url: 'https://nep.ua/glubinnye' },
   { id: 'fekalnye', title: 'Фекально-дренажні', url: 'https://nep.ua/fekalnye' },
   { id: 'cirkulyacionnyy', title: 'Циркуляційні', url: 'https://nep.ua/cirkulyacionnyy' },
   { id: 'bustiernyie', title: 'Бустерні станції', url: 'https://nep.ua/bustiernyie-stancii' },
   { id: 'konsolnye', title: 'Консольні', url: 'https://nep.ua/konsolnye' },
   { id: 'mnogostupenchatye', title: 'Багатоступінчасті', url: 'https://nep.ua/mnogostupenchatye' },
-  { id: 'himicheskie', title: 'Хімічні', url: 'https://nep.ua/himicheskie' },
+  { id: 'himicheskie', title: 'Хімічні', url: 'https://nep.ua/pishchevye-vakuumnye-shesterenchatye-odnovintovye' },
   { id: 'generatory', title: 'Генератори', url: 'https://nep.ua/generatory' },
   { id: 'all', title: 'Усі насоси', url: 'https://nep.ua/nasosy' },
 ]);
