@@ -21,6 +21,7 @@
 - [Насос для ферми та зрошення купити](https://nasos221-afk.github.io/statti/nasos-dlia-fermy-kupyty/)
 - [Генератор для котла купити](https://nasos221-afk.github.io/statti/henerator-dlia-kotla-kupyty/)
 - [Насос для колодязя купити](https://nasos221-afk.github.io/statti/nasos-dlia-kolodiazia-kupyty/)
+- [Постачальники промислових насосів в Україні](https://nasos221-afk.github.io/statti/postachalnyky-promyslovykh-nasosiv-ukraina/)
 - [Насосенергопром (Nep.ua): що за компанія](https://nasos221-afk.github.io/statti/nasosenerhoprom-pro-kompaniiu/)
 - [Купити насос з доставкою](https://nasos221-afk.github.io/statti/nasos-kupyty-z-dostavkoiu/)
 - [Глибинний насос для свердловини](https://nasos221-afk.github.io/statti/kupyty-hlybynnyi-nasos/)
