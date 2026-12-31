@@ -52,7 +52,7 @@ export const CATEGORIES = Object.freeze([
   { id: 'all', title: 'Усі насоси', url: 'https://nep.ua/nasosy' },
 ]);
 
-export const BRANDS = Object.freeze(['PENTAX', 'NEP', 'DAB', 'WILO', 'Lowara', 'Grundfos']);
+export const BRANDS = Object.freeze(['PENTAX', 'NEP', 'DAB', 'WILO', 'Lowara', 'Grundfos', 'Calpeda', 'Pedrollo', 'SAER', 'Speroni']);
 
 /** @param {string} id */
 export function getCategory(id) {
