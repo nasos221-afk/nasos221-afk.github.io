@@ -38,5 +38,6 @@
 - [Генератор](https://nasos221-afk.github.io/statti/henerator-kupyty/)
 - [Бензиновий генератор](https://nasos221-afk.github.io/statti/benzynovyi-henerator-kupyty/)
 - [Дизельний генератор](https://nasos221-afk.github.io/statti/dyzelnyi-henerator-kupyty/)
+- [Трифазний генератор](https://nasos221-afk.github.io/statti/tryfaznyi-henerator-kupyty/)
 
 Івано-Франківськ · ТОВ «ПВП НАСОСЕНЕРГОПРОМ»
