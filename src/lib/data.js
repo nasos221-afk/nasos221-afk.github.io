@@ -40,7 +40,6 @@ export const SOCIAL = Object.freeze([
 ]);
 
 export const CATEGORIES = Object.freeze([
-  { id: 'aktsii', title: 'Акції', url: 'https://nep.ua/index.php?route=product/special', highlight: true },
   { id: 'glubinnye', title: 'Глибинні насоси', url: 'https://nep.ua/glubinnye' },
   { id: 'fekalnye', title: 'Фекально-дренажні', url: 'https://nep.ua/fekalnye' },
   { id: 'cirkulyacionnyy', title: 'Циркуляційні', url: 'https://nep.ua/cirkulyacionnyy' },
