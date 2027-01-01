@@ -23,6 +23,8 @@
 - [Насос для колодязя купити](https://nasos221-afk.github.io/statti/nasos-dlia-kolodiazia-kupyty/)
 - [Постачальники промислових насосів в Україні](https://nasos221-afk.github.io/statti/postachalnyky-promyslovykh-nasosiv-ukraina/)
 - [Електродвигун купити](https://nasos221-afk.github.io/statti/elektrodvyhun-kupyty/)
+- [Гвинтовий насос купити](https://nasos221-afk.github.io/statti/hvyntovyi-nasos-kupyty/)
+- [Вакуумний насос купити](https://nasos221-afk.github.io/statti/vakuumnyi-nasos-kupyty/)
 - [Насосенергопром (Nep.ua): що за компанія](https://nasos221-afk.github.io/statti/nasosenerhoprom-pro-kompaniiu/)
 - [Купити насос з доставкою](https://nasos221-afk.github.io/statti/nasos-kupyty-z-dostavkoiu/)
 - [Глибинний насос для свердловини](https://nasos221-afk.github.io/statti/kupyty-hlybynnyi-nasos/)
