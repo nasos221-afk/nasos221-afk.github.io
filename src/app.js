@@ -324,7 +324,7 @@ function initDirectContacts() {
   $('lead-form').hidden = true;
   $('lead-intro').hidden = true;
   $('lead-title').textContent = 'Зв\'яжіться з нами';
-  $('home-lead-text').textContent = 'Підкажемо, який насос потрібен. Івано-Франківськ, nep.ua.';
+  $('home-lead-text').textContent = 'Насоси й генератори з доставкою по всій Україні. Скажіть, яка задача, і ми назвемо модель.';
   for (const a of document.querySelectorAll('[data-lead-source]')) {
     if (a.textContent.trim() === 'Замовити дзвінок') a.textContent = 'Написати нам';
   }
