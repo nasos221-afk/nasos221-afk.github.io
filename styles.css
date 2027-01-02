@@ -193,6 +193,7 @@ input[aria-invalid="true"] { border-color: var(--err); }
 .prose ul { padding-left: 20px; }
 .prose li { margin-bottom: 6px; }
 .prose p, .prose li { overflow-wrap: anywhere; }
+.prose p a[href^=tel]:not(.btn) { white-space: nowrap; }
 .table-wrap { overflow-x: auto; margin: 12px 0; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
