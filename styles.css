@@ -186,6 +186,7 @@ input[aria-invalid="true"] { border-color: var(--err); }
 /* SEO-сторінки (/nasosy/, /statti/) — генерує scripts/build-pages.mjs */
 .top-call { color: #fff; font-weight: 700; text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; white-space: nowrap; }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.crumbs li { display: inline-flex; align-items: center; }
 .crumbs li + li::before { content: "›"; margin-right: 4px; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 48px; }
 .prose h2 { margin-top: 20px; }
